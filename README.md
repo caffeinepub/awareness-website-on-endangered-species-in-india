@@ -1,2 +1,3 @@
-# awareness-website-on-endangered-species-in-india
-Exported from Caffeine project: Awareness website on endangered species in India
+## Awareness website on endangered species in India
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

@@ -1,0 +1,137 @@
+{
+  "kind": "build_request",
+  "title": "Awareness website on endangered species in India",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive, accessible awareness website focused on endangered species in India, with clear navigation and well-structured informational content in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make an awareness website on endangered species in India"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing page loads without errors and presents the site purpose clearly (endangered species in India).",
+        "Site is responsive for mobile, tablet, and desktop layouts.",
+        "All user-facing text is in English.",
+        "Navigation provides clear access to each main section of the site."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement core sections/pages: (1) Home/Overview, (2) Species Directory (grid/list of species), (3) Species Detail view (dedicated page or modal with image and key facts), (4) Conservation & How to Help (actionable tips), and (5) References/Resources (external links).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make an awareness website on endangered species in India"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Species Directory displays at least 8 endangered species found in India, each with a name, image, and short summary.",
+        "Selecting a species opens a detail view showing: common name, scientific name (if available), conservation status, habitat/region in India, key threats, and conservation notes.",
+        "Conservation/How to Help section includes at least 6 actionable, general recommendations (non-legal/medical).",
+        "References/Resources section includes at least 5 reputable external links (e.g., IUCN, WWF, government/wildlife organizations)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add client-side search and filtering to the Species Directory (e.g., by region/habitat type and/or conservation status), with fast interactions and clear empty states.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make an awareness website on endangered species in India"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A search input filters species by name (case-insensitive).",
+        "At least one filter control is available (e.g., habitat/region or status) and can be combined with search.",
+        "When no results match, an empty state message is shown with a way to clear filters/search."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a cohesive visual theme appropriate for wildlife conservation (colors, typography, spacing, and component styles) and use it consistently across all pages and components (avoid blue/purple as primary brand colors).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make an awareness website on endangered species in India"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent theme is evident across header, sections, cards, buttons, and typography.",
+        "Primary palette is not blue/purple; theme remains readable with good contrast.",
+        "UI maintains consistent spacing and component styling across pages."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add and render required static image assets for the site (hero and species images), stored under frontend/public/assets/generated and referenced directly by the frontend (not via backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make an awareness website on endangered species in India"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All listed required images exist in frontend/public/assets/generated.",
+        "Home page uses the hero image.",
+        "Species Directory and Species Detail views display species images from the generated assets folder."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing text.",
+    "Frontend must be built with the provided React + TypeScript template and Tailwind CSS + shadcn components (compose read-only UI components; do not edit immutable paths).",
+    "Do not route static images through the backend; serve them from frontend/public/assets/generated."
+  ],
+  "nonGoals": [
+    "Do not implement third-party authentication or social logins.",
+    "Do not add external databases or external API dependencies for core functionality.",
+    "Do not build real-time features (chat, websockets, push notifications)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Wildlife conservation hero banner featuring Indian fauna and natural landscape (hero-india-wildlife.dim_1600x900.png)",
+      "Illustration/photo-style image of Bengal tiger (species-bengal-tiger.dim_1024x1024.png)",
+      "Illustration/photo-style image of Asiatic lion (species-asiatic-lion.dim_1024x1024.png)",
+      "Illustration/photo-style image of Indian elephant (species-indian-elephant.dim_1024x1024.png)",
+      "Illustration/photo-style image of Red panda (species-red-panda.dim_1024x1024.png)",
+      "Illustration/photo-style image of Ganges river dolphin (species-ganges-dolphin.dim_1024x1024.png)",
+      "Illustration/photo-style image of Great Indian bustard (species-great-indian-bustard.dim_1024x1024.png)",
+      "Illustration/photo-style image of Snow leopard (species-snow-leopard.dim_1024x1024.png)",
+      "Illustration/photo-style image of Indian pangolin (species-indian-pangolin.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "User-facing text should be in English."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [
+      "App concept: awareness website about endangered species in India."
+    ],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

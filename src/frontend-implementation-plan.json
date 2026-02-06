@@ -1,0 +1,229 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Endangered Species in India — Awareness Website (Frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a responsive, accessible informational site in English with clear navigation and structured content.",
+      "acceptanceCriteria": [
+        "Landing page loads without errors and presents the site purpose clearly (endangered species in India).",
+        "Site is responsive for mobile, tablet, and desktop layouts.",
+        "All user-facing text is in English.",
+        "Navigation provides clear access to each main section of the site."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main React app shell with accessible layout structure (skip-to-content, semantic landmarks), and top-level navigation links to the required sections; ensure all displayed text is English."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "create",
+          "description": "Add a responsive header with clear navigation (desktop + mobile) using shadcn-ui components (e.g., Button) for consistent, accessible interactions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteFooter.tsx",
+          "operation": "create",
+          "description": "Add a simple footer with mission statement and references link, ensuring consistent structure across pages and English-only text."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout wrapper that renders SiteHeader, main content container, and SiteFooter; standardize spacing and max-width for readability across breakpoints."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Confirm HTML lang attribute and document title/metadata remain appropriate for an English accessibility-first awareness site (keep lang='en')."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement Home/Overview, Species Directory, Species Detail, Conservation/How to Help, and References/Resources sections with required minimum content.",
+      "acceptanceCriteria": [
+        "Species Directory displays at least 8 endangered species found in India, each with a name, image, and short summary.",
+        "Selecting a species opens a detail view showing: common name, scientific name (if available), conservation status, habitat/region in India, key threats, and conservation notes.",
+        "Conservation/How to Help section includes at least 6 actionable, general recommendations (non-legal/medical).",
+        "References/Resources section includes at least 5 reputable external links (e.g., IUCN, WWF, government/wildlife organizations)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/species.ts",
+          "operation": "create",
+          "description": "Create a static in-frontend dataset of at least 8 endangered species in India (including required ones) with fields needed for directory cards and detail views (name, scientific name, status, region/habitat, threats, conservation notes, image path, short summary)."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home/Overview page explaining the purpose of the site, highlighting key themes, and directing users to the Species Directory and How to Help sections (English-only content)."
+        },
+        {
+          "path": "frontend/src/pages/SpeciesDirectoryPage.tsx",
+          "operation": "create",
+          "description": "Create the Species Directory page with a responsive grid/list of species cards (name, image, short summary) using shadcn-ui components (e.g., Card). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SpeciesDetailPage.tsx",
+          "operation": "create",
+          "description": "Create a dedicated Species Detail page (route-based) that renders the selected species info: common name, scientific name (if available), conservation status, habitat/region in India, key threats, and conservation notes; include a clear back-to-directory navigation."
+        },
+        {
+          "path": "frontend/src/pages/HowToHelpPage.tsx",
+          "operation": "create",
+          "description": "Create the Conservation & How to Help page with at least 6 actionable, general recommendations (non-legal/medical), presented as readable sections/cards."
+        },
+        {
+          "path": "frontend/src/pages/ResourcesPage.tsx",
+          "operation": "create",
+          "description": "Create the References/Resources page with at least 5 reputable external links (e.g., IUCN Red List, WWF India, MoEFCC, WII, NTCA) and brief descriptions; ensure links are accessible and clearly labeled."
+        },
+        {
+          "path": "frontend/src/components/species/SpeciesCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable species card component to display image, name, and summary; use shadcn-ui Card (and optional Badge) for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/species/SpeciesFacts.tsx",
+          "operation": "create",
+          "description": "Create a reusable facts block for the detail page to present status, region/habitat, threats, and conservation notes with consistent typography and spacing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire required pages into the app navigation by registering routes for Home, Species Directory, Species Detail (by slug/id), How to Help, and Resources; ensure navigation provides clear access to each main section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add fast client-side search and filtering for the Species Directory with clear empty states and reset actions.",
+      "acceptanceCriteria": [
+        "A search input filters species by name (case-insensitive).",
+        "At least one filter control is available (e.g., habitat/region or status) and can be combined with search.",
+        "When no results match, an empty state message is shown with a way to clear filters/search."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SpeciesDirectoryPage.tsx",
+          "operation": "modify",
+          "description": "Add client-side search (case-insensitive) and at least one combinable filter (e.g., conservation status or region/habitat) for the species list; implement clear empty states and a one-click clear/reset. Use shadcn-ui Input/Select/Button components for controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/species/DirectoryFilters.tsx",
+          "operation": "create",
+          "description": "Create a dedicated filter/search control component used by the directory page; include search input, at least one filter control, and a clear-all action using shadcn-ui components. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a cohesive wildlife-conservation visual theme (non-blue/purple primary) consistently across UI elements.",
+      "acceptanceCriteria": [
+        "A consistent theme is evident across header, sections, cards, buttons, and typography.",
+        "Primary palette is not blue/purple; theme remains readable with good contrast.",
+        "UI maintains consistent spacing and component styling across pages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme tokens (CSS variables used by Tailwind/shadcn) with a conservation-appropriate palette (e.g., forest/earth tones) ensuring good contrast; include base typography defaults and consistent spacing utilities for readable content."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions as needed to support the conservation palette and consistent typography/spacing (while keeping shadcn token structure intact); ensure primary is not blue/purple."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent page spacing, section padding, and typography classes across layouts so header/sections/cards/buttons look cohesive and aligned with the theme."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Ensure header styling (background, borders, link states, focus rings) matches the theme and remains accessible; use shadcn-ui component variants where appropriate. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add and render required static hero and species images from frontend/public/assets/generated without using the backend.",
+      "acceptanceCriteria": [
+        "All listed required images exist in frontend/public/assets/generated.",
+        "Home page uses the hero image.",
+        "Species Directory and Species Detail views display species images from the generated assets folder."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/hero-india-wildlife.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero banner image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/species-bengal-tiger.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Bengal tiger image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/species-asiatic-lion.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Asiatic lion image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/species-indian-elephant.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Indian elephant image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/species-red-panda.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Red panda image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/species-ganges-dolphin.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Ganges river dolphin image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/species-great-indian-bustard.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Great Indian bustard image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/species-snow-leopard.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Snow leopard image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/species-indian-pangolin.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated Indian pangolin image asset at the exact required path for direct static serving by the frontend."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Render the hero image from frontend/public/assets/generated/hero-india-wildlife.dim_1600x900.png in the Home/Overview page hero section with accessible alt text and responsive sizing."
+        },
+        {
+          "path": "frontend/src/data/species.ts",
+          "operation": "modify",
+          "description": "Reference each species image via direct static paths under frontend/public/assets/generated (e.g., species-bengal-tiger.dim_1024x1024.png) so directory/detail views can render images without backend routing."
+        },
+        {
+          "path": "frontend/src/components/species/SpeciesCard.tsx",
+          "operation": "modify",
+          "description": "Render species card images using the generated asset paths from the dataset; include meaningful alt text and ensure images scale responsively within the card layout."
+        },
+        {
+          "path": "frontend/src/pages/SpeciesDetailPage.tsx",
+          "operation": "modify",
+          "description": "Render the selected species image using the generated asset path and include accessible alt text; ensure layout works across mobile/tablet/desktop."
+        }
+      ]
+    }
+  ]
+}

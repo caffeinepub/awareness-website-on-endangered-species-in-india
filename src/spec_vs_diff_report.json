@@ -1,0 +1,73 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T18:37:40.210Z",
+  "summary": "Diff adds a multi-page React/Tailwind site with navigation, home hero, species directory with search+filters and empty state, species detail pages with key facts, a how-to-help page with actionable tips, and a resources page with multiple external links. However, the diff evidence does not confirm that all required static image assets were added under frontend/public/assets/generated, and it introduces Internet Identity authentication-related code which is explicitly a non-goal.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Add and render required static image assets for the site (hero and species images), stored under frontend/public/assets/generated and referenced directly by the frontend (not via backend).",
+      "reason": "Frontend code references the hero/species image paths, but the diff summary does not show any added files under frontend/public/assets/generated, and the diff explicitly notes omitted added files; therefore existence of all required images cannot be verified from the provided diff summary.",
+      "evidence": [
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/data/species.ts",
+        "<file-diff>: Omitted files due to limits: added=5"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Species Directory displays at least 8 endangered species found in India, each with a name, image, and short summary.",
+      "reason": "The species data file is truncated in the diff summary, so it is not possible to confirm from the provided evidence that at least 8 species entries exist and are complete.",
+      "evidence": [
+        "frontend/src/data/species.ts (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication integration (provider, hooks, identity-based actor creation) and react-query setup around it.",
+      "reason": "The BuildRequest explicitly lists third-party authentication/social logins as a non-goal, but the diff adds Internet Identity auth client/provider and identity-aware actor logic.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Backend actor scaffold added despite the site being fully client-side for core functionality.",
+      "reason": "BuildRequest does not request any backend work; diff adds an empty backend actor file.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/components/layout/SiteLayout.tsx",
+    "frontend/src/components/species/DirectoryFilters.tsx",
+    "frontend/src/components/species/SpeciesCard.tsx",
+    "frontend/src/components/species/SpeciesFacts.tsx",
+    "frontend/src/data/species.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/HowToHelpPage.tsx",
+    "frontend/src/pages/ResourcesPage.tsx",
+    "frontend/src/pages/SpeciesDetailPage.tsx",
+    "frontend/src/pages/SpeciesDirectoryPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

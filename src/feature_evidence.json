@@ -1,0 +1,114 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-accessible-awareness-website-focused-on-endangered-species-in-india-with-clear-navigation-and-well-structured-informational-content-in-english",
+      "featureTitle": "Create a responsive, accessible awareness website focused on endangered species in India, with clear navigation and well-structured informational content in English.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/SiteFooter.tsx",
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-core-sections-pages-1-home-overview-2-species-directory-grid-list-of-species-3-species-detail-view-dedicated-page-or-modal-with-image-and-key-facts-4-conservation-how-to-help-actionable-tips-and-5-references-resources-external-links",
+      "featureTitle": "Implement core sections/pages: (1) Home/Overview, (2) Species Directory (grid/list of species), (3) Species Detail view (dedicated page or modal with image and key facts), (4) Conservation & How to Help (actionable tips), and (5) References/Resources (external links).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/species/SpeciesCard.tsx",
+        "frontend/src/components/species/SpeciesFacts.tsx",
+        "frontend/src/data/species.ts",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/HowToHelpPage.tsx",
+        "frontend/src/pages/ResourcesPage.tsx",
+        "frontend/src/pages/SpeciesDetailPage.tsx",
+        "frontend/src/pages/SpeciesDirectoryPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-client-side-search-and-filtering-to-the-species-directory-e-g-by-region-habitat-type-and-or-conservation-status-with-fast-interactions-and-clear-empty-states",
+      "featureTitle": "Add client-side search and filtering to the Species Directory (e.g., by region/habitat type and/or conservation status), with fast interactions and clear empty states.",
+      "files": [
+        "frontend/src/components/species/DirectoryFilters.tsx",
+        "frontend/src/pages/SpeciesDirectoryPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-visual-theme-appropriate-for-wildlife-conservation-colors-typography-spacing-and-component-styles-and-use-it-consistently-across-all-pages-and-components-avoid-blue-purple-as-primary-brand-colors",
+      "featureTitle": "Apply a cohesive visual theme appropriate for wildlife conservation (colors, typography, spacing, and component styles) and use it consistently across all pages and components (avoid blue/purple as primary brand colors).",
+      "files": [
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-and-render-required-static-image-assets-for-the-site-hero-and-species-images-stored-under-frontend-public-assets-generated-and-referenced-directly-by-the-frontend-not-via-backend",
+      "featureTitle": "Add and render required static image assets for the site (hero and species images), stored under frontend/public/assets/generated and referenced directly by the frontend (not via backend).",
+      "files": [
+        "frontend/src/components/species/SpeciesCard.tsx",
+        "frontend/src/data/species.ts",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/SpeciesDetailPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

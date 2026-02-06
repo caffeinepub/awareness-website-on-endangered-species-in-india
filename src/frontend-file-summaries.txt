@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with forest green and earth-toned OKLCH color system for wildlife conservation theme, supporting both light and dark modes with excellent contrast.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Poppins display font, custom shadows, and fade-in animation for polished UI presentation.",
+  "frontend/src/data/species.ts": "Static dataset containing 8 endangered Indian species with comprehensive details (name, scientific name, status, region, habitat, threats, conservation notes, images, summaries) and helper functions for filtering.",
+  "frontend/src/App.tsx": "Main application component configuring TanStack Router with routes for Home, Species Directory, Species Detail, How to Help, and Resources pages.",
+  "frontend/src/components/layout/SiteLayout.tsx": "Root layout wrapper providing skip-to-content link, header, main content area with Outlet, and footer for consistent page structure.",
+  "frontend/src/components/layout/SiteHeader.tsx": "Responsive navigation header with desktop menu and mobile sheet drawer, active route highlighting, and Wildlife India branding.",
+  "frontend/src/components/layout/SiteFooter.tsx": "Site footer with mission statement, quick links, get involved section, and attribution with heart icon linking to caffeine.ai.",
+  "frontend/src/pages/HomePage.tsx": "Landing page featuring hero section with wildlife banner image, why conservation matters cards with icons, and call-to-action sections directing users to species directory and help pages.",
+  "frontend/src/pages/SpeciesDirectoryPage.tsx": "Species directory page with search and filter controls, responsive grid of species cards, empty state handling, and result count display.",
+  "frontend/src/pages/SpeciesDetailPage.tsx": "Detailed species view displaying large image, scientific information, conservation status badge, habitat facts, threats list, and conservation efforts in organized card layout.",
+  "frontend/src/pages/HowToHelpPage.tsx": "Conservation action guide presenting 6 actionable ways to help (education, donations, volunteering, sustainable living, responsible tourism, advocacy) with detailed tips in card format.",
+  "frontend/src/pages/ResourcesPage.tsx": "Resources page listing 8 reputable conservation organizations and government bodies with descriptions, categories, and external links to official websites.",
+  "frontend/src/components/species/SpeciesCard.tsx": "Reusable species card component displaying image, name, scientific name, status badge, and summary with hover effects and properly typed Link navigation using params for detail page routing.",
+  "frontend/src/components/species/SpeciesFacts.tsx": "Compact facts display component showing species region and habitat information in a two-column card grid with icons.",
+  "frontend/src/components/species/DirectoryFilters.tsx": "Filter controls component with search input, conservation status dropdown, region dropdown, and clear all functionality for species directory.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for React Query hooks (empty as backend has no methods and all data is client-side)."
+}
